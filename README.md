@@ -12,6 +12,32 @@ Fluxo conceitual: **HC-SR04 → ESP32 → Wi-Fi/HTTP → API → SQLite → inte
 | Simulador de hardware | http://localhost:5173/simulador | apresentação |
 | API | http://localhost:3001/api | ESP32 e interfaces |
 
+## Telas
+
+Capturas do protótipo rodando localmente com os dados de demonstração.
+
+### Painel do gerente
+| Visão geral | Monitoramento de vagas |
+|---|---|
+| ![Visão geral](docs/screenshots/02-gerente-visao-geral.png) | ![Monitoramento de vagas](docs/screenshots/03-gerente-monitoramento.png) |
+
+| Estacionamentos | Dispositivos e sensores |
+|---|---|
+| ![Estacionamentos](docs/screenshots/04-gerente-estacionamentos.png) | ![Dispositivos e sensores](docs/screenshots/05-gerente-sensores.png) |
+
+### App do motorista (celular)
+| Lista de estacionamentos | Detalhe e mapa das vagas |
+|---|---|
+| <img src="docs/screenshots/06-motorista-lista.png" alt="Lista de estacionamentos" width="300"> | <img src="docs/screenshots/07-motorista-detalhe.png" alt="Detalhe do estacionamento" width="300"> |
+
+### Simulador de hardware
+O veículo se aproxima da vaga A05. A ocupação é confirmada na 3ª leitura consecutiva abaixo do limiar, e só então o estado é enviado à API (HTTP 200).
+
+![Simulador de hardware](docs/screenshots/08-simulador.png)
+
+### Tela inicial
+<img src="docs/screenshots/01-inicio.png" alt="Tela inicial" width="720">
+
 ## Requisitos
 - Node.js 22 ou mais recente (testado no 24.15) e npm
 - Nenhum serviço externo, conta ou chave. O banco é um arquivo SQLite local.
