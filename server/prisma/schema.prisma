@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Status values: "LIVRE" | "OCUPADA" (SQLite has no native enum; validated in the API).
+
+model ParkingLot {
+  id          Int            @id @default(autoincrement())
+  name        String
+  address     String
+  description String
+  createdAt   DateTime       @default(now())
+  spaces      ParkingSpace[]
+}
+
+model ParkingSpace {
+  id           Int             @id @default(autoincrement())
+  identifier   String
+  parkingLotId Int
+  status       String          @default("LIVRE")
+  updatedAt    DateTime        @updatedAt
+  parkingLot   ParkingLot      @relation(fields: [parkingLotId], references: [id], onDelete: Cascade)
+  sensor       Sensor?
+  updates      ParkingUpdate[]
+
+  @@unique([parkingLotId, identifier])
+}
+
+model Sensor {
+  id                Int          @id @default(autoincrement())
+  identifier        String       @unique
+  parkingSpaceId    Int          @unique
+  deviceStatus      String       @default("SEM_COMUNICACAO") // "ONLINE" once the device reports; staleness is derived from lastCommunication
+  lastCommunication DateTime?
+  parkingSpace      ParkingSpace @relation(fields: [parkingSpaceId], references: [id], onDelete: Cascade)
+}
+
+model ParkingUpdate {
+  id             Int          @id @default(autoincrement())
+  parkingSpaceId Int
+  previousStatus String
+  currentStatus  String
+  source         String // "ESP32" | "SIMULATOR"
+  createdAt      DateTime     @default(now())
+  parkingSpace   ParkingSpace @relation(fields: [parkingSpaceId], references: [id], onDelete: Cascade)
+}
